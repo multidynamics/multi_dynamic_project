@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Public+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed": "#00174c",
+                        "on-primary-fixed": "#001b3b",
+                        "surface-container-high": "#e7e8e9",
+                        "outline": "#727782",
+                        "on-tertiary-container": "#b4c4ff",
+                        "secondary-fixed": "#ffdbce",
+                        "secondary": "#a73b00",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-fixed-dim": "#ffb599",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#a5c7ff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#203778",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "background": "#f8f9fa",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed-dim": "#b5c4ff",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-container": "#fd6b28",
+                        "on-tertiary-fixed-variant": "#2d4384",
+                        "on-primary-fixed-variant": "#004788",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface-variant": "#424751",
+                        "on-secondary-container": "#5a1c00",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "inverse-surface": "#2e3132",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#a7c8ff",
+                        "on-background": "#191c1d",
+                        "tertiary-container": "#394f91",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-tint": "#1d5fa9",
+                        "primary-fixed": "#d5e3ff",
+                        "primary-container": "#00529c",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "outline-variant": "#c2c6d3",
+                        "surface": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#7f2b00",
+                        "on-secondary-fixed": "#370e00",
+                        "on-primary": "#ffffff",
+                        "primary": "#003b73",
+                        "tertiary-fixed": "#dbe1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin": "32px",
+                        "unit": "4px",
+                        "xl": "48px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "max-width": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Public Sans"],
+                        "label-sm": ["Public Sans"],
+                        "headline-md": ["Manrope"],
+                        "headline-xl": ["Manrope"],
+                        "body-md": ["Public Sans"],
+                        "label-bold": ["Public Sans"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(233, 236, 239, 0.5);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface font-body-md text-on-surface selection:bg-secondary-container selection:text-on-secondary-container">
+    <!-- TopAppBar -->
+    <nav
+        class="bg-white/95 backdrop-blur-md sticky top-0 w-full z-50 border-b border-gray-100 shadow-[0px_4px_20px_rgba(0,31,97,0.05)]">
+        <div class="flex justify-between items-center h-20 px-8 max-w-7xl mx-auto">
+            <div class="text-xl font-black text-blue-900 tracking-tighter uppercase font-headline-md">
+                <img src="https://multidynamic.com.au/assets/images/logo/logo.png" alt="Multi Dynamic Projects Logo"
+                    class="h-10 md:h-12 w-auto object-contain" />
+            </div>
+            <div
+                class="hidden md:flex items-center gap-8 font-['Manrope'] antialiased text-sm font-semibold tracking-wide uppercase">
+                <a class="text-slate-600 hover:text-blue-900 transition-all" href="#services">Services</a>
+                <a class="text-slate-600 hover:text-blue-900 transition-all" href="#projects">Projects</a>
+                <a class="text-slate-600 hover:text-blue-900 transition-all" href="#about">About</a>
+                <a class="text-slate-600 hover:text-blue-900 transition-all" href="#careers">Join Us</a>
+                <button
+                    class="bg-primary-container text-on-primary font-label-bold py-3 px-6 rounded-none active:scale-95 transition-transform duration-200">
+                    Get in Touch
+                </button>
+            </div>
+            <div class="md:hidden">
+                <span class="material-symbols-outlined text-primary text-3xl">menu</span>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <header class="relative min-h-[870px] flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img class="w-full h-full object-cover"
+                data-alt="Stunning modern commercial skyscraper facade with glass reflection under a clear blue sky, professional architectural photography"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuARqEp0QD_9S8SiUEYNBOXq9OIVjYWgMAZaZgtD0fTztn9N8YQN8pBE62g1qKa3hZRbojtUwsmgXcZKboujNKCyONmJpHT8eojA_JiKHl3QnxeZ43Z6CxFrWYJPwr6d1JE0ZDYPj_mdddMJEdZf-aad7F_V-XEVxCognWSbJNW_Thf3Mfc-wLzw6yTnfU_OGlQDeHv6JTW0OW3VZgLgXRkSzvJALEsoXck5FKFFFS2OpzNRKlLgfHLK9eFz4MR_rA5Ynk0hfuoPVIU" />
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/40"></div>
+        </div>
+        <div class="container max-w-7xl mx-auto px-8 relative z-10">
+            <div class="max-w-2xl">
+                <span
+                    class="inline-block bg-secondary-container text-on-secondary-container px-4 py-1 font-label-bold mb-6">ESTABLISHED
+                    EXCELLENCE</span>
+                <h1 class="font-headline-xl text-white mb-6">Nation’s Best Projects Team – Under One Brand</h1>
+                <p class="font-body-lg text-white/90 mb-10 leading-relaxed">
+                    We bring together Australia’s most experienced real estate professionals to deliver premium project
+                    marketing and sales outcomes for developers and investors.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button
+                        class="bg-secondary-container text-on-secondary-container py-4 px-10 font-label-bold uppercase tracking-widest hover:brightness-110 transition-all">
+                        Enquire Now
+                    </button>
+                    <button
+                        class="border border-white text-white py-4 px-10 font-label-bold uppercase tracking-widest hover:bg-white/10 transition-all">
+                        View Projects
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Results Section -->
+    <section class="py-xl bg-white">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+                <div>
+                    <h2 class="font-headline-lg text-primary mb-6">We Work to Achieve Premium Results</h2>
+                    <p class="font-body-lg text-on-surface-variant mb-8">
+                        Our national presence combined with a boutique, collaborative approach ensures every project
+                        receives the individual attention it deserves. We don't just sell property; we engineer market
+                        success through high-stakes precision and deep industry insight.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 border-t border-outline-variant pt-8">
+                        <div>
+                            <div class="text-headline-md font-bold text-secondary">98%</div>
+                            <div class="text-label-sm uppercase text-outline">Clearance Rate</div>
+                        </div>
+                        <div>
+                            <div class="text-headline-md font-bold text-secondary">$2.4B+</div>
+                            <div class="text-label-sm uppercase text-outline">Project Value Sold</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square bg-surface-container-highest overflow-hidden">
+                        <img class="w-full h-full object-cover"
+                            data-alt="Minimalist high-end office meeting room with clean lines, wood accents, and natural light, reflecting corporate sophistication"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqD1-OuQaqAGdARI3dxXTvKNhPX0gyzq7SFSnBkxjYAgRiMDZgK8YJnH3_LTY7-O7GOgyldyDGBelJhes5kKTqtwh66MThEV5lGssTseUEm0PiWvnxM9va_oOF8OPGTqAx7NiL7mkhBE9McyrePCpNNxmPaMxma11M3N26dwoH7uEUAtZOD_vTdiEUL-UxNka_sp-tba4eWOQBKdapRlG50JoYfLw_T2HMZOxSujDkm5t-hBbWXvPu600uXDFShtVJN1aQfuEWVP8" />
+                    </div>
+                    <div class="absolute -bottom-8 -left-8 bg-primary-container p-8 text-white hidden md:block">
+                        <span class="material-symbols-outlined text-4xl mb-4" data-weight="fill">verified</span>
+                        <p class="font-label-bold">Australian Project Specialists</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Services Section -->
+    <section class="py-xl bg-surface" id="services">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                <div>
+                    <h2 class="font-headline-lg text-primary">Our Services</h2>
+                    <div class="h-1 w-20 bg-secondary mt-4"></div>
+                </div>
+                <p class="max-w-md text-on-surface-variant font-body-md">Comprehensive end-to-end solutions for
+                    subdivision land and house &amp; land packages across the nation.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                <!-- Service 1 -->
+                <div
+                    class="bg-white border border-outline-variant p-8 flex flex-col h-full hover:shadow-[0px_4px_20px_rgba(0,31,97,0.05)] transition-shadow">
+                    <span class="material-symbols-outlined text-secondary text-4xl mb-6">sell</span>
+                    <h3 class="font-headline-md text-primary mb-4">Selling Subdivision Land</h3>
+                    <p class="text-on-surface-variant font-body-md mb-8 flex-grow">Strategic marketing and sales
+                        campaigns for large-scale land developments and urban subdivisions.</p>
+                    <a class="text-secondary font-label-bold uppercase flex items-center gap-2 hover:gap-4 transition-all"
+                        href="#">
+                        Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+                <!-- Service 2 -->
+                <div
+                    class="bg-white border border-outline-variant p-8 flex flex-col h-full hover:shadow-[0px_4px_20px_rgba(0,31,97,0.05)] transition-shadow">
+                    <span class="material-symbols-outlined text-secondary text-4xl mb-6">home_work</span>
+                    <h3 class="font-headline-md text-primary mb-4">Selling House &amp; Land</h3>
+                    <p class="text-on-surface-variant font-body-md mb-8 flex-grow">Connecting builders and developers
+                        with buyers through targeted project marketing and sales excellence.</p>
+                    <a class="text-secondary font-label-bold uppercase flex items-center gap-2 hover:gap-4 transition-all"
+                        href="#">
+                        Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+                <!-- Service 3 -->
+                <div
+                    class="bg-white border border-outline-variant p-8 flex flex-col h-full hover:shadow-[0px_4px_20px_rgba(0,31,97,0.05)] transition-shadow">
+                    <span class="material-symbols-outlined text-secondary text-4xl mb-6">payments</span>
+                    <h3 class="font-headline-md text-primary mb-4">Buying Subdivision Land</h3>
+                    <p class="text-on-surface-variant font-body-md mb-8 flex-grow">Expert acquisition services for
+                        developers looking to secure high-yield land for future projects.</p>
+                    <a class="text-secondary font-label-bold uppercase flex items-center gap-2 hover:gap-4 transition-all"
+                        href="#">
+                        Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+                <!-- Service 4 -->
+                <div
+                    class="bg-white border border-outline-variant p-8 flex flex-col h-full hover:shadow-[0px_4px_20px_rgba(0,31,97,0.05)] transition-shadow">
+                    <span class="material-symbols-outlined text-secondary text-4xl mb-6">shopping_cart</span>
+                    <h3 class="font-headline-md text-primary mb-4">Buying House &amp; Land</h3>
+                    <p class="text-on-surface-variant font-body-md mb-8 flex-grow">Assisting investors and families in
+                        finding the perfect residential package in premium growth corridors.</p>
+                    <a class="text-secondary font-label-bold uppercase flex items-center gap-2 hover:gap-4 transition-all"
+                        href="#">
+                        Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Projects Section (Bento Style) -->
+    <section class="py-xl bg-white overflow-hidden" id="projects">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="font-headline-lg text-primary mb-12">Featured Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[800px]">
+                <!-- Main Featured Project -->
+                <div class="md:col-span-7 relative group overflow-hidden">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        data-alt="Exterior of a luxury modern residential house with manicured lawn and sunset lighting, high-end real estate vibes"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXpC5yJR3FTbRzqSUfrUsYJJcvMZ3m-x7e3S3_LfdzOLTY2GBXenyEdHan7ElI41F2MT1sadcCe456P3ZZEzMoOFqnJjqKero3qKjonBvTGzCZapHyVCxMQ9zQ2B6CJri7tlSBdZnRHzKPgPQ_UjnXRwiDx2ShsLELnxAXfEc_tdVZgr5r7QkRxuqQUyx06FSJghofjSYrMPe8FBjqjJOTkVhruOARxk7K_kwfMKrBQaLekvxnfCggItHDhz7khnxAcMreAJyhF_k" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90">
+                    </div>
+                    <div class="absolute bottom-0 left-0 p-10 text-white">
+                        <span class="bg-secondary px-3 py-1 text-label-sm uppercase mb-4 inline-block">Selling
+                            Now</span>
+                        <h3 class="text-headline-lg mb-2">The Heights Estate</h3>
+                        <p class="font-body-md mb-6 text-white/80">Premium House &amp; Land Packages starting from $850k
+                        </p>
+                        <div class="flex gap-4">
+                            <span class="flex items-center gap-1 font-label-sm"><span
+                                    class="material-symbols-outlined text-sm">bed</span> 4-5</span>
+                            <span class="flex items-center gap-1 font-label-sm"><span
+                                    class="material-symbols-outlined text-sm">bathtub</span> 2-3</span>
+                            <span class="flex items-center gap-1 font-label-sm"><span
+                                    class="material-symbols-outlined text-sm">directions_car</span> 2</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Secondary Projects -->
+                <div class="md:col-span-5 grid grid-rows-2 gap-6">
+                    <div class="relative group overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="Contemporary multi-story apartment building with geometric architecture and balconies against a dusk sky"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmF1YB4RyqfRDhf-bWNznn9q2oAC0EHw0ta5zEkvNYsG7kFGpsJafNupO7vLnQwBvgjAbm-qu7mT6e_zrb6zTDtV4i-adC0tv3SyzJm9z5c67_fHpF1IwceWnTDUn9OxBoLvN639ut8CBLnx6kR3TMljp3BE_edsO0i35YKt4Wmy_P1dAqVxJ8NLN4JaVhjQW7CcsQTdmOzi0UJn7vcxhkOfDpwskuh0J0Hk4Dtcidu3yXUeOEzwqUUUVXMNwvU-1OxwSs3A4Uog4" />
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h4 class="text-headline-md">Skyline Residences</h4>
+                            <p class="text-label-sm">Urban Luxury Living</p>
+                        </div>
+                    </div>
+                    <div class="relative group overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="Aerial view of a sprawling master-planned residential community development with green spaces and infrastructure"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpB7QHkKZtpa9nSHiteBQM4kvAX1juMZbJ6hKucRtl9ZZEv1oZLbXeyRT25plauN7959AuBknuXthLu3CyHKvJtQ7ldtY7trjQpVAPUBtBqxCZ_nOep8m9oz0Sb0hk9VpyAQYwpUn_wdpquRumQ6h9FykZOStbwRic7lChLAJMbIhEUTcR2ItPx-oMcMnfkW9zlOzXRVQpItpkNGsFC27F894KABNvP1LIlognNwOCQgOc5MKSYz8U-p8hhHgUuiC4vwewlIZJttY" />
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h4 class="text-headline-md">Riverfront Meadows</h4>
+                            <p class="text-label-sm">Master-planned Subdivision</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 flex justify-center">
+                <button
+                    class="border border-primary text-primary font-label-bold py-4 px-12 uppercase tracking-widest hover:bg-primary-fixed transition-all">
+                    Explore All Projects
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Why Choose Us Section -->
+    <section class="py-xl bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-headline-lg text-primary mb-4">Why Choose Multi Dynamic</h2>
+                <p class="text-on-surface-variant font-body-lg max-w-2xl mx-auto">Our commitment to institutional trust
+                    and high-stakes precision sets us apart in the national project marketing landscape.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="flex gap-6">
+                    <div class="shrink-0">
+                        <div class="w-12 h-12 bg-primary text-white flex items-center justify-center font-headline-md">
+                            01</div>
+                    </div>
+                    <div>
+                        <h4 class="font-label-bold text-primary uppercase mb-2">National Network</h4>
+                        <p class="text-on-surface-variant text-body-md">Access to a vast network of buyers and
+                            developers across Australia's major growth corridors.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="shrink-0">
+                        <div class="w-12 h-12 bg-primary text-white flex items-center justify-center font-headline-md">
+                            02</div>
+                    </div>
+                    <div>
+                        <h4 class="font-label-bold text-primary uppercase mb-2">Experienced Professionals</h4>
+                        <h4 class="text-on-surface-variant text-body-md">Our team comprises of the nation's most
+                            seasoned real estate veterans with deep domain expertise.</h4>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="shrink-0">
+                        <div class="w-12 h-12 bg-primary text-white flex items-center justify-center font-headline-md">
+                            03</div>
+                    </div>
+                    <div>
+                        <h4 class="font-label-bold text-primary uppercase mb-2">Collaborative Approach</h4>
+                        <p class="text-on-surface-variant text-body-md">We work as an extension of your development
+                            team, ensuring seamless integration and shared goals.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="shrink-0">
+                        <div class="w-12 h-12 bg-primary text-white flex items-center justify-center font-headline-md">
+                            04</div>
+                    </div>
+                    <div>
+                        <h4 class="font-label-bold text-primary uppercase mb-2">Premium Strategies</h4>
+                        <p class="text-on-surface-variant text-body-md">Data-driven marketing and sales strategies
+                            designed to maximize yield and project prestige.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="shrink-0">
+                        <div class="w-12 h-12 bg-primary text-white flex items-center justify-center font-headline-md">
+                            05</div>
+                    </div>
+                    <div>
+                        <h4 class="font-label-bold text-primary uppercase mb-2">Proven Track Record</h4>
+                        <p class="text-on-surface-variant text-body-md">Consistent delivery of record-breaking sales and
+                            rapid project sell-outs nationwide.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="shrink-0">
+                        <div class="w-12 h-12 bg-primary text-white flex items-center justify-center font-headline-md">
+                            06</div>
+                    </div>
+                    <div>
+                        <h4 class="font-label-bold text-primary uppercase mb-2">Elite Leadership</h4>
+                        <p class="text-on-surface-variant text-body-md">Led by industry visionaries who understand the
+                            complexities of large-scale property projects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Join Our Team Section -->
+    <section class="py-xl bg-primary relative overflow-hidden" id="careers">
+        <div class="absolute inset-0 opacity-20">
+            <img class="w-full h-full object-cover"
+                data-alt="Diverse group of professional business team having a productive meeting in a bright, modern corporate office"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjAVQL7xQh1oyu6BwgKTsZU5B4j1M57CGUBJnHDqnqvOQoQxJEITziYyXpzKsPPhYT5b9HHz0wMkfv3QMsDm80scA9NOi0kEG8vfz5GYPMdjQ19NCgtes1gG-lID4NicmFvpb7vETd26I45PuZQF1R4Wxp1j5cQgZ4jp-QRl2OxSr3_41HkAGVak4bV4eCGEGoNV8O91HfjNPfYarlLycqSxv2Rx-UA3IHCqrH8OSe79hlYajafmCQiifEVOnZv8yChN81_MUxJzg" />
+        </div>
+        <div class="max-w-7xl mx-auto px-8 relative z-10">
+            <div class="max-w-3xl">
+                <h2 class="font-headline-lg text-white mb-6">Join Australia's Leading Projects Team</h2>
+                <p class="font-body-lg text-white/80 mb-10">
+                    We are building a powerful national team. If you are a high-performing professional looking for a
+                    platform that supports leadership and career growth, we want to hear from you.
+                </p>
+                <div class="bg-white/10 backdrop-blur-md p-8 border border-white/20 mb-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-white font-label-bold mb-2">Mentorship</h4>
+                            <p class="text-white/70 text-sm">Direct access to leadership and industry pioneers.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-label-bold mb-2">Network</h4>
+                            <p class="text-white/70 text-sm">Collaborate with the best agents across Australia.</p>
+                        </div>
+                    </div>
+                </div>
+                <button
+                    class="bg-secondary text-white font-label-bold py-4 px-10 uppercase tracking-widest hover:brightness-110 transition-all">
+                    Apply for Career Opportunities
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="py-xl bg-white border-b border-outline-variant" id="about">
+        <div class="max-w-7xl mx-auto px-8 text-center">
+            <div class="max-w-3xl mx-auto">
+                <span class="material-symbols-outlined text-secondary text-5xl mb-6">workspace_premium</span>
+                <h2 class="font-headline-lg text-primary mb-8">Our Mission</h2>
+                <p class="font-body-lg text-on-surface-variant leading-relaxed italic">
+                    "To unite the nation's best real estate talent under one brand, creating a synergy of experience and
+                    local expertise that delivers unparalleled results for our clients and sets the benchmark for
+                    project marketing excellence."
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="py-xl bg-surface">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <div class="space-y-6">
+
+                    <!-- Address -->
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-secondary">location_on</span>
+                        <div>
+                            <h4 class="font-label-bold text-primary">Office Address</h4>
+                            <p class="text-on-surface-variant leading-relaxed">
+                                Suite 118, Level 49,<br>
+                                8 Parramatta Square,<br>
+                                10 Darcy Street,<br>
+                                Parramatta NSW 2150
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Working Hours -->
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-secondary">schedule</span>
+                        <div>
+                            <h4 class="font-label-bold text-primary">Working Hours</h4>
+                            <p class="text-on-surface-variant">09:00 - 17:00 (Mon - Sat)</p>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-secondary">mail</span>
+                        <div>
+                            <h4 class="font-label-bold text-primary">Email</h4>
+                            <a href="mailto:admin@multidynamic.com.au"
+                                class="text-on-surface-variant break-all hover:text-primary">
+                                admin@multidynamic.com.au
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-secondary">call</span>
+                        <div>
+                            <h4 class="font-label-bold text-primary">Phone</h4>
+                            <a href="tel:1800168584" class="text-on-surface-variant hover:text-primary">
+                                1800 1MULTI (1800 168 584)
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="bg-white p-10 border border-outline-variant shadow-[0px_4px_20px_rgba(0,31,97,0.05)]">
+                    <form class="space-y-6">
+                        <div>
+                            <label class="font-label-bold text-primary block mb-2">FULL NAME</label>
+                            <input
+                                class="w-full border border-outline-variant p-4 focus:ring-2 focus:ring-primary outline-none transition-all"
+                                placeholder="John Doe" type="text" />
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="font-label-bold text-primary block mb-2">EMAIL ADDRESS</label>
+                                <input
+                                    class="w-full border border-outline-variant p-4 focus:ring-2 focus:ring-primary outline-none transition-all"
+                                    placeholder="john@company.com" type="email" />
+                            </div>
+                            <div>
+                                <label class="font-label-bold text-primary block mb-2">PHONE NUMBER</label>
+                                <input
+                                    class="w-full border border-outline-variant p-4 focus:ring-2 focus:ring-primary outline-none transition-all"
+                                    placeholder="+61 400 000 000" type="tel" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-label-bold text-primary block mb-2">INQUIRY TYPE</label>
+                            <select
+                                class="w-full border border-outline-variant p-4 focus:ring-2 focus:ring-primary outline-none transition-all">
+                                <option>Developer Inquiry</option>
+                                <option>Project Marketing</option>
+                                <option>Property Buying</option>
+                                <option>Career Opportunities</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="font-label-bold text-primary block mb-2">MESSAGE</label>
+                            <textarea
+                                class="w-full border border-outline-variant p-4 focus:ring-2 focus:ring-primary outline-none transition-all"
+                                placeholder="Tell us about your project..." rows="4"></textarea>
+                        </div>
+                        <button
+                            class="w-full bg-primary-container text-white font-label-bold py-5 uppercase tracking-widest hover:brightness-110 transition-all">
+                            Send Enquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-slate-50 border-t border-gray-200">
+        <div
+            class="grid grid-cols-1 md:grid-cols-4 gap-12 px-8 py-16 max-w-7xl mx-auto font-['Manrope'] text-sm leading-relaxed">
+            <div class="col-span-1 md:col-span-1">
+                <div class="text-lg font-bold text-blue-900 mb-6 uppercase"><img
+                        src="https://multidynamic.com.au/assets/images/logo/logo.png" alt="Multi Dynamic Projects Logo"
+                        class="h-10 md:h-12 w-auto object-contain" /></div>
+                <p class="text-slate-500 mb-8">Institutional trust in real estate project marketing. Delivering premium
+                    results across Australia's most sought-after developments.</p>
+                <div class="flex gap-4">
+                    <span
+                        class="material-symbols-outlined text-primary cursor-pointer hover:text-secondary">public</span>
+                    <span class="material-symbols-outlined text-primary cursor-pointer hover:text-secondary">work</span>
+                    <span
+                        class="material-symbols-outlined text-primary cursor-pointer hover:text-secondary">group</span>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-label-bold text-primary mb-6 uppercase">Quick Links</h4>
+                <ul class="space-y-4">
+                    <li><a class="text-slate-500 hover:text-blue-900 hover:underline decoration-orange-500 underline-offset-4 transition-opacity"
+                            href="#services">Our Services</a></li>
+                    <li><a class="text-slate-500 hover:text-blue-900 hover:underline decoration-orange-500 underline-offset-4 transition-opacity"
+                            href="#projects">Active Projects</a></li>
+                    <li><a class="text-slate-500 hover:text-blue-900 hover:underline decoration-orange-500 underline-offset-4 transition-opacity"
+                            href="#careers">Careers</a></li>
+                    <li><a class="text-slate-500 hover:text-blue-900 hover:underline decoration-orange-500 underline-offset-4 transition-opacity"
+                            href="#about">About Our Brand</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-label-bold text-primary mb-6 uppercase">Legal</h4>
+                <ul class="space-y-4">
+                    <li><a class="text-slate-500 hover:text-blue-900 hover:underline decoration-orange-500 underline-offset-4 transition-opacity"
+                            href="#">Privacy Policy</a></li>
+                    <li><a class="text-slate-500 hover:text-blue-900 hover:underline decoration-orange-500 underline-offset-4 transition-opacity"
+                            href="#">Terms of Service</a></li>
+                    <li><a class="text-slate-500 hover:text-blue-900 hover:underline decoration-orange-500 underline-offset-4 transition-opacity"
+                            href="#">Cookie Policy</a></li>
+                    <li><a class="text-slate-500 hover:text-blue-900 hover:underline decoration-orange-500 underline-offset-4 transition-opacity"
+                            href="#">Sitemap</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-label-bold text-primary mb-6 uppercase">Newsletter</h4>
+                <p class="text-slate-500 mb-4">Stay updated on new project launches and market insights.</p>
+                <div class="flex">
+                    <input class="bg-white border border-outline-variant p-3 w-full outline-none"
+                        placeholder="Email Address" type="email" />
+                    <button class="bg-primary p-3 text-white"><span
+                            class="material-symbols-outlined">send</span></button>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-200 py-8 text-center text-slate-500 text-xs">
+            <p>© 2026 Multi Dynamic</p>
+        </div>
+    </footer>
+</body>
+
+</html>
